@@ -1,5 +1,7 @@
+import asyncio
 import logging
 from pathlib import Path
+from typing import Self
 
 import nodriver as uc
 from bs4 import BeautifulSoup
@@ -13,23 +15,66 @@ HEADERS = {
 }
 
 
-async def fetcher(url: str) -> str:
-    browser = await uc.start(sandbox=False)
-    page = await browser.get(url)
+async def _start_browser(attempts: int = 4):
+    """Start nodriver's Chrome, retrying the initial CDP connection.
 
-    await page.sleep(10)
+    A cold Chrome launch (first launch after a reboot or a Chrome update, or
+    while macOS re-verifies the app) can take longer than nodriver's built-in
+    ~2.75s connect budget, which surfaces as the misleading
+    "Failed to connect to browser / running as root" error. Retrying gives the
+    browser time to come up.
+    """
+    last_error: Exception | None = None
+    for attempt in range(1, attempts + 1):
+        try:
+            return await uc.start(headless=False, sandbox=False)
+        except Exception as e:  # noqa: BLE001 - nodriver raises a bare Exception here
+            last_error = e
+            l.warning(f"Browser start failed (attempt {attempt}/{attempts}): {e}")
+            await asyncio.sleep(3)
+    raise RuntimeError(f"Could not start browser after {attempts} attempts") from last_error
 
-    html_doc = await page.get_content()
 
-    browser.stop()
+class Fetcher:
+    """A single long-lived browser that loads each URL in its own tab.
 
-    return html_doc
+    The browser is started lazily on the first fetch and kept open for the
+    lifetime of the session; every ``fetch`` opens a fresh tab and closes it
+    afterwards, so cookies/consent accepted in one tab carry over to the next.
+    Use as an async context manager so the browser is always stopped.
+    """
+
+    def __init__(self, settle: float = 10):
+        self._browser = None
+        self._settle = settle
+
+    async def __aenter__(self) -> Self:
+        return self
+
+    async def __aexit__(self, *_exc) -> None:
+        await self.close()
+
+    async def close(self) -> None:
+        if self._browser is not None:
+            self._browser.stop()
+            self._browser = None
+
+    async def fetch(self, url: str) -> str:
+        if self._browser is None:
+            self._browser = await _start_browser()
+
+        tab = await self._browser.get(url, new_tab=True)
+        try:
+            await tab.sleep(self._settle)
+            return await tab.get_content()
+        finally:
+            await tab.close()
 
 
-async def fetch_html(url: str, html_file: Path) -> str:
+async def fetch_html(fetcher: Fetcher, url: str, html_file: Path) -> str:
     l.info(f"Fetching HTML from {url}")
 
-    result = await fetcher(url)
+    result = await fetcher.fetch(url)
 
     html_file.write_text(result, encoding="utf-8")
 

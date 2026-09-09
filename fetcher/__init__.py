@@ -4,7 +4,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .data import *
-from .utils import mix_soup, process_products, apply_filter, fetch_html
+from .utils import mix_soup, process_products, apply_filter, fetch_html, Fetcher
 
 CWD = Path.cwd()
 
@@ -39,20 +39,21 @@ async def async_process_urls():
         "__fetched__": datetime.now().isoformat(),
     }
 
-    for d in list_of_dict:
+    async with Fetcher() as fetcher:
+        for d in list_of_dict:
 
-        for k, v in d.items():
-            file = html_path / f"{k}.html"
+            for k, v in d.items():
+                file = html_path / f"{k}.html"
 
-            if file.exists():
-                file_data = file.read_text()
-            else:
-                file_data = await fetch_html(v, file)
+                if file.exists():
+                    file_data = file.read_text()
+                else:
+                    file_data = await fetch_html(fetcher, v, file)
 
-            soup = mix_soup(file_data)
-            products = process_products(soup)
-            # pass key in to apply filter based on category
-            pricing_data[k] = apply_filter(k, products)
+                soup = mix_soup(file_data)
+                products = process_products(soup)
+                # pass key in to apply filter based on category
+                pricing_data[k] = apply_filter(k, products)
 
     pricing_data_file.write_text(json.dumps(pricing_data, indent=4))
 

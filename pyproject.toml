@@ -4,12 +4,12 @@ version = "0.2.0"
 description = "Add your description here"
 requires-python = ">=3.12"
 dependencies = [
-    "beautifulsoup4>=4.14.2",
-    "nodriver>=0.48.1",
-    "pyqwe>=3.1.1",
-    "requests>=2.33.1",
-    "ruff>=0.13.3",
-    "selenium>=4.41.0",
+    "beautifulsoup4>=4.15.0",
+    "nodriver>=0.50.3",
+    "pyqwe>=3.1.2",
+    "requests>=2.34.2",
+    "ruff>=0.16.6",
+    "selenium>=4.48.0",
 ]
 
 [tool.pyqwe]
