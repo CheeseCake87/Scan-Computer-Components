@@ -22,6 +22,28 @@ AMD_CPU_URLS = {
     "cpu-am4-ryzen-g-3000": "https://www.scan.co.uk/shop/computer-hardware/cpu-amd-desktop/amd-ryzen-g-3000-series-socket-am4-processors",
 }
 
+INTEL_MOBO_URLS = {
+    "mobo-1851-enthusiast": "https://www.scan.co.uk/shop/computer-hardware/motherboards-intel/3990/3991/3992",
+    "mobo-1851-performance": "https://www.scan.co.uk/shop/computer-hardware/motherboards-intel/4030/4031/4032",
+    "mobo-1851-value": "https://www.scan.co.uk/shop/computer-hardware/motherboards-intel/intel-h810-socket-1851-matx-motherboards",
+    "mobo-1700_14-enthusiast": "https://www.scan.co.uk/shop/computer-hardware/motherboards-intel/intel-z790-socket-1700-atx-and-larger-motherboards",
+    "mobo-1700_14-performance": "https://www.scan.co.uk/shop/computer-hardware/motherboards-intel/3724/3725",
+    "mobo-1700_12-value": "https://www.scan.co.uk/shop/computer-hardware/motherboards-intel/intel-h610-socket-1700-microatx-motherboards",
+}
+
+INTEL_CPU_URLS = {
+    "cpu-intel-core-ultra-9-s2-1851": "https://www.scan.co.uk/shop/computer-hardware/cpu-intel-desktop/intel-core-ultra-9-series-2-socket-1851-arrow-lake-processor",
+    "cpu-intel-core-ultra-7-s2-1851": "https://www.scan.co.uk/shop/computer-hardware/cpu-intel-desktop/intel-core-ultra-7-series-2-socket-1851-arrow-lake-processor",
+    "cpu-intel-core-ultra-5-s2-1851": "https://www.scan.co.uk/shop/computer-hardware/cpu-intel-desktop/intel-core-ultra-5-series-2-socket-1851-arrow-lake-prcoessor",
+    "cpu-intel-core-i9-1700_14": "https://www.scan.co.uk/shop/computer-hardware/cpu-intel-desktop/intel-core-i9-socket-1700-raptor-lake-refresh-14th-gen-processors",
+    "cpu-intel-core-i7-1700_14": "https://www.scan.co.uk/shop/computer-hardware/cpu-intel-desktop/intel-core-i7-socket-1700-raptor-lake-refresh-14th-gen-processors",
+    "cpu-intel-core-i5-1700_14": "https://www.scan.co.uk/shop/computer-hardware/cpu-intel-desktop/intel-core-i5-socket-1700-raptor-lake-refresh-14th-gen-processors",
+    "cpu-intel-core-i5-1700_12": "https://www.scan.co.uk/shop/computer-hardware/cpu-intel-desktop/intel-core-i5-socket-1700-alder-lake-processors",
+    "cpu-intel-core-i3-1700_14": "https://www.scan.co.uk/shop/computer-hardware/cpu-intel-desktop/intel-core-i3-socket-1700-raptor-lake-refresh-14th-gen-processors",
+    "cpu-intel-pentium-1700_14": "https://www.scan.co.uk/shop/computer-hardware/cpu-intel-desktop/intel-pentium-socket-1700-alder-lake-processors",
+    "cpu-intel-celeron-1700_12": "https://www.scan.co.uk/shop/computer-hardware/cpu-intel-desktop/intel-celeron-socket-1700-alder-lake-processors",
+}
+
 RAM_URLS = {
     "ram-ddr5-7000": "https://www.scan.co.uk/shop/computer-hardware/memory-ram/ddr5-single-dual-channel-7000mhzplus",
     "ram-ddr5-5600": "https://www.scan.co.uk/shop/computer-hardware/memory-ram/ddr5-single-dual-channel-5600mhzplus",
@@ -52,11 +74,13 @@ SATA_SSD_URLS = {
 }
 
 __all__ = [
-    "AMD_MOBO_URLS",
     "AMD_CPU_URLS",
-    "RAM_URLS",
-    "PSU_URLS",
+    "AMD_MOBO_URLS",
     "GPU_URLS",
+    "INTEL_CPU_URLS",
+    "INTEL_MOBO_URLS",
     "M2_NVME_URLS",
+    "PSU_URLS",
+    "RAM_URLS",
     "SATA_SSD_URLS",
 ]

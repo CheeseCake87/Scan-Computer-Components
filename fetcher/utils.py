@@ -6,12 +6,12 @@ from typing import Self
 import nodriver as uc
 from bs4 import BeautifulSoup
 
-l = logging.getLogger('daily-runner')
+l = logging.getLogger("daily-runner")
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                  "AppleWebKit/537.36 (KHTML, like Gecko) "
-                  "Chrome/91.0.4472.124 Safari/537.36"
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/91.0.4472.124 Safari/537.36"
 }
 
 
@@ -32,7 +32,9 @@ async def _start_browser(attempts: int = 4):
             last_error = e
             l.warning(f"Browser start failed (attempt {attempt}/{attempts}): {e}")
             await asyncio.sleep(3)
-    raise RuntimeError(f"Could not start browser after {attempts} attempts") from last_error
+    raise RuntimeError(
+        f"Could not start browser after {attempts} attempts"
+    ) from last_error
 
 
 class Fetcher:

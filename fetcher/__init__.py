@@ -26,6 +26,8 @@ async def async_process_urls():
         html_file.unlink()
 
     list_of_dict = [
+        INTEL_MOBO_URLS,
+        INTEL_CPU_URLS,
         AMD_MOBO_URLS,
         AMD_CPU_URLS,
         RAM_URLS,
@@ -41,7 +43,6 @@ async def async_process_urls():
 
     async with Fetcher() as fetcher:
         for d in list_of_dict:
-
             for k, v in d.items():
                 file = html_path / f"{k}.html"
 
